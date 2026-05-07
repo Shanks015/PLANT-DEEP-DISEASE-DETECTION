@@ -1,0 +1,25 @@
+# Segmentation-aided classification with severity estimation
+experiment:
+  name: "segmentation_severity"
+  description: "U-Net segmentation + classification + severity head"
+
+data:
+  batch_size: 8   # smaller batch for segmentation memory
+
+model:
+  backbone: "resnet18"
+  use_segmentation: true
+  use_severity: true
+  use_dann: false
+  severity:
+    mode: "classification"
+    num_classes: 3
+
+training:
+  epochs: 40
+  learning_rate: 0.0002
+  loss_weights:
+    classification: 1.0
+    segmentation: 0.5
+    severity: 0.3
+    domain: 0.0

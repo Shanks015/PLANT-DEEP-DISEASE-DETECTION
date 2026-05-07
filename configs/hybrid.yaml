@@ -1,0 +1,37 @@
+# Full pipeline: CNN-Transformer hybrid + segmentation + severity + DANN
+experiment:
+  name: "hybrid_full"
+  description: "Lightweight CNN-Transformer hybrid with all components"
+
+data:
+  batch_size: 8
+
+model:
+  backbone: "hybrid"            # uses the custom CNN-Transformer
+  use_segmentation: true
+  use_severity: true
+  use_dann: true
+  severity:
+    mode: "regression"          # continuous 0-1 score
+  hybrid:
+    cnn_channels: 64
+    num_transformer_blocks: 2
+    transformer_dim: 128
+    num_heads: 4
+    mlp_ratio: 2.0
+    use_depthwise: true
+
+training:
+  epochs: 50
+  learning_rate: 0.0002
+  loss_weights:
+    classification: 1.0
+    segmentation: 0.5
+    severity: 0.3
+    domain: 0.3
+
+evaluation:
+  datasets: ["plantvillage", "plantdoc", "field"]
+  gradcam:
+    enabled: true
+    num_samples: 32

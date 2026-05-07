@@ -1,0 +1,9 @@
+{
+  "source_directories": [
+    "src",
+    "scripts"
+  ],
+  "search_path": [
+    "C:\\Users\\saish\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages"
+  ]
+}

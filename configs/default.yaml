@@ -1,0 +1,121 @@
+# ============================================================
+# Default Configuration - Deep Plant Disease Detection
+# ============================================================
+# This file contains ALL possible keys.  Experiment-specific
+# YAML files only need to override the values they change.
+# CLI arguments override everything.
+# ============================================================
+
+# ------ Experiment metadata ------
+experiment:
+  name: "default"
+  description: "Base configuration for plant disease detection"
+
+# ------ Seed / reproducibility ------
+seed: 42
+
+# ------ Data ------
+data:
+  root: "data/processed"
+  plantvillage_dir: "data/processed/plantvillage"
+  plantdoc_dir: "data/processed/plantdoc"
+  field_dir: "data/processed/field"
+  image_size: 224
+  batch_size: 16
+  num_workers: 0
+  pin_memory: true
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  # Augmentation strength
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: false
+    color_jitter: 0.3
+    random_rotation: 15
+    random_erasing: 0.1
+
+# ------ Model ------
+model:
+  backbone: "resnet18"          # resnet18 | mobilenetv2 | efficientnet_b0 | vit_tiny
+  pretrained: true
+  num_classes: 38               # PlantVillage has 38 classes
+  dropout: 0.3
+  # Component toggles
+  use_segmentation: false
+  use_severity: false
+  use_dann: false
+  # Severity head config
+  severity:
+    mode: "classification"      # classification | regression
+    num_classes: 3              # low, medium, high (only for classification mode)
+  # Segmentation config
+  segmentation:
+    decoder_channels: [256, 128, 64, 32]
+    num_seg_classes: 3          # background, leaf, lesion
+  # DANN config
+  dann:
+    hidden_dim: 256
+    lambda_max: 1.0             # max weight for domain loss
+    warmup_epochs: 5            # epochs before DANN loss ramps up
+  # Hybrid CNN-Transformer config
+  hybrid:
+    cnn_channels: 64            # channels after CNN stem
+    num_transformer_blocks: 2
+    transformer_dim: 128
+    num_heads: 4
+    mlp_ratio: 2.0
+    use_depthwise: true         # depthwise-separable attention
+
+# ------ Training ------
+training:
+  epochs: 50
+  optimizer: "adamw"            # adam | adamw | sgd
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  momentum: 0.9                 # only for SGD
+  label_smoothing: 0.1
+  # Mixed precision
+  amp_enabled: true
+  # Gradient clipping
+  grad_clip_norm: 1.0
+  # Loss weights (when multiple heads are active)
+  loss_weights:
+    classification: 1.0
+    segmentation: 0.5
+    severity: 0.3
+    domain: 0.3
+
+# ------ Scheduler ------
+scheduler:
+  type: "cosine"                # cosine | step | plateau
+  warmup_epochs: 3
+  # StepLR params
+  step_size: 10
+  gamma: 0.5
+  # ReduceLROnPlateau params
+  patience: 5
+  factor: 0.5
+
+# ------ Logging ------
+logging:
+  log_dir: "logs"
+  tensorboard: true
+  log_every_n_steps: 10
+  log_images_every_n_epochs: 5  # log sample images / Grad-CAM
+
+# ------ Checkpointing ------
+checkpoint:
+  save_dir: "checkpoints"
+  save_every_n_epochs: 5
+  monitor_metric: "val_f1"      # metric to determine best checkpoint
+  monitor_mode: "max"           # max | min
+
+# ------ Evaluation ------
+evaluation:
+  datasets: ["plantvillage"]    # datasets to evaluate on
+  metrics: ["accuracy", "f1", "balanced_accuracy"]
+  gradcam:
+    enabled: false
+    target_layer: null           # auto-detect if null
+    num_samples: 16

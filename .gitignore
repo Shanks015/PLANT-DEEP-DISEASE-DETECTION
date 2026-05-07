@@ -1,0 +1,55 @@
+# Data
+data/
+!data/.gitkeep
+
+# Checkpoints
+checkpoints/
+!checkpoints/.gitkeep
+
+# Logs
+logs/
+mlruns/
+
+# Results
+results/
+exports/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# Frontend
+node_modules/
+.next/
+out/
+build/
+
+# Env
+.env.local
+.env.*
+
+
+.venv/
+

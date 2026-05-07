@@ -1,0 +1,110 @@
+
+  Device: cuda
+     GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+     VRAM: 4.3 GB
+[20:46:04] Experiment: dann_hybrid_20260425_204604
+[20:46:04] TensorBoard logs: logs\dann_hybrid_20260425_204604
+[20:46:04] Loading datasets...
+  [WARN] PlantDoc unmapped classes: {'Soyabean leaf'}
+  [WARN] PlantDoc unmapped classes: {'Soyabean leaf'}
+  [WARN] Field dataset directory not found: data\processed\field\test
+  [DATA] Train samples: 18496
+  [DATA] Val samples:   2058
+  [DATA] Test (plantvillage): 2076
+  [DATA] Test (plantdoc): 275
+[20:46:04] Building model...
+
+  [Model Summary]  Model: seg_hybrid
+     Total params:        2,350,285
+     Trainable params:    2,350,285
+     Size (MB):                 9.4
+
+[20:46:05] ============================================================
+[20:46:05]   Experiment: dann_hybrid
+[20:46:05]   Config: configs/hybrid_dann.yaml
+[20:46:05]   Backbone: hybrid
+[20:46:05]   Segmentation: True
+[20:46:05]   Severity: True
+[20:46:05]   DANN: True
+[20:46:05] ============================================================
+[20:46:05] Starting training: epochs 1->40, device=cuda, AMP=True
+Epoch 1:   0%|          | 0/1156 [00:00<?, ?it/s]C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [0,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [1,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [3,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [4,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [5,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [6,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [10,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [13,0,0] Assertion `t >= 0 && t < n_classes` failed.
+C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Loss.cu:242: block: [0,0,0], thread: [14,0,0] Assertion `t >= 0 && t < n_classes` failed.
+                                                 Traceback (most recent call last):
+  File "D:\Client - Deep Plant Disease detection\scripts\train.py", line 156, in <module>
+    main()
+  File "D:\Client - Deep Plant Disease detection\scripts\train.py", line 124, in main
+    result = trainer.fit(train_loader, val_loader)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Client - Deep Plant Disease detection\src\training\trainer.py", line 120, in fit
+    train_metrics = self._train_one_epoch(train_loader, epoch, total_epochs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Client - Deep Plant Disease detection\src\training\trainer.py", line 208, in _train_one_epoch
+    loss, loss_components = self.criterion(outputs, targets)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saish\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saish\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Client - Deep Plant Disease detection\src\training\losses.py", line 109, in forward
+    components["sev_loss"] = sev_l.item()
+                             ^^^^^^^^^^^^
+RuntimeError: CUDA error: device-side assert triggered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Unhandled exception caught in c10/util/AbortHandler.h
+00007FFFB452B0C400007FFFB45226D0 torch_python.dll!torch::autograd::THPCppFunction_requires_grad [<unknown file> @ <unknown line number>]
+00007FF87F9219F700007FF87F9219E0 ucrtbase.dll!terminate [<unknown file> @ <unknown line number>]
+00007FF86E571AB100007FF86E571150 VCRUNTIME140_1.dll!_NLG_Return2 [<unknown file> @ <unknown line number>]
+00007FF86E57232F00007FF86E571150 VCRUNTIME140_1.dll!_NLG_Return2 [<unknown file> @ <unknown line number>]
+00007FF86E57238900007FF86E571150 VCRUNTIME140_1.dll!_NLG_Return2 [<unknown file> @ <unknown line number>]
+00007FF86E57418900007FF86E5740E0 VCRUNTIME140_1.dll!_CxxFrameHandler4 [<unknown file> @ <unknown line number>]
+00007FF882F8623F00007FF882F861A0 ntdll.dll!_chkstk [<unknown file> @ <unknown line number>]
+00007FF882E3239700007FF882E31E00 ntdll.dll!RtlLocateExtendedFeature [<unknown file> @ <unknown line number>]
+00007FF882E2A95100007FF882E2A730 ntdll.dll!RtlRaiseException [<unknown file> @ <unknown line number>]
+00007FF87FBD79DA00007FF87FBD7950 KERNELBASE.dll!RaiseException [<unknown file> @ <unknown line number>]
+00007FF87A2B6BA700007FF87A2B6B10 VCRUNTIME140.dll!CxxThrowException [<unknown file> @ <unknown line number>]
+00007FF84D3D0C8E00007FF84D3D0C20 c10.dll!c10::detail::torchCheckFail [<unknown file> @ <unknown line number>]
+00007FF854F54F1F00007FF854F54C20 c10_cuda.dll!c10::cuda::c10_cuda_check_implementation [<unknown file> @ <unknown line number>]
+00007FFE732C097B00007FFE732C0920 torch_cuda.dll!at::cuda::CUDAEvent::createEvent [<unknown file> @ <unknown line number>]
+00007FFE732C3DAE00007FFE732C3D70 torch_cuda.dll!at::cuda::CUDAEvent::record [<unknown file> @ <unknown line number>]
+00007FFE732D2F6900007FFE732D1AF0 torch_cuda.dll!at::cuda::getCachingHostAllocator [<unknown file> @ <unknown line number>]
+00007FFE732D13C900007FFE732CF950 torch_cuda.dll!torch::cuda::CUDAPluggableAllocator::CUDAPluggableAllocator::enable [<unknown file> @ <unknown line number>]
+00007FF84D39438400007FF84D394330 c10.dll!c10::StorageImpl::~StorageImpl [<unknown file> @ <unknown line number>]
+00007FF84D394F8700007FF84D394DD0 c10.dll!c10::SymBool::operator|| [<unknown file> @ <unknown line number>]
+00007FF84D37F64200007FF84D37F5D0 c10.dll!c10::ConstantSymNodeImpl<bool>::~ConstantSymNodeImpl<bool> [<unknown file> @ <unknown line number>]
+00007FF84D3B97D500007FF84D3B9760 c10.dll!c10::TensorImpl::~TensorImpl [<unknown file> @ <unknown line number>]
+00007FFE67BF7D5500007FFE67BF6530 torch_cpu.dll!at::DynamicLibrary::sym [<unknown file> @ <unknown line number>]
+00007FFE67B9CF4800007FFE67B9CEC0 torch_cpu.dll!at::TensorBase::reset [<unknown file> @ <unknown line number>]
+00007FFFB45389C500007FFFB452B8E0 torch_python.dll!initModule [<unknown file> @ <unknown line number>]
+00007FFFB45DAA8600007FFFB45D8630 torch_python.dll!THPVariable_Wrap [<unknown file> @ <unknown line number>]
+00007FFFB45DAD8D00007FFFB45D8630 torch_python.dll!THPVariable_Wrap [<unknown file> @ <unknown line number>]
+00007FFFCAE067B000007FFFCAE00878 python311.dll!PyCode_CheckLineNumber [<unknown file> @ <unknown line number>]
+00007FFFCAEBBD3000007FFFCAEBB72C python311.dll!PyGen_Finalize [<unknown file> @ <unknown line number>]
+00007FFFCAEBBAF000007FFFCAEBB72C python311.dll!PyGen_Finalize [<unknown file> @ <unknown line number>]
+00007FFFCAEBBB0600007FFFCAEBB72C python311.dll!PyGen_Finalize [<unknown file> @ <unknown line number>]
+00007FFFCAEBBB0600007FFFCAEBB72C python311.dll!PyGen_Finalize [<unknown file> @ <unknown line number>]
+00007FFFCAEBBB0600007FFFCAEBB72C python311.dll!PyGen_Finalize [<unknown file> @ <unknown line number>]
+00007FFFCAE513B700007FFFCAE50CF0 python311.dll!PyDict_SetItem [<unknown file> @ <unknown line number>]
+00007FFFCAE5160900007FFFCAE50CF0 python311.dll!PyDict_SetItem [<unknown file> @ <unknown line number>]
+00007FFFCADE19F600007FFFCADE1998 python311.dll!PyDict_SetItemString [<unknown file> @ <unknown line number>]
+00007FFFCADFFA1200007FFFCADFBF94 python311.dll!Py_dg_freedtoa [<unknown file> @ <unknown line number>]
+00007FFFCAE0040400007FFFCADFBF94 python311.dll!Py_dg_freedtoa [<unknown file> @ <unknown line number>]
+00007FFFCADD8BED00007FFFCADD8B54 python311.dll!Py_FinalizeEx [<unknown file> @ <unknown line number>]
+00007FFFCADDA38200007FFFCADDA368 python311.dll!Py_RunMain [<unknown file> @ <unknown line number>]
+00007FFFCADD880D00007FFFCADD87E8 python311.dll!Py_Main [<unknown file> @ <unknown line number>]
+00007FF67A0D1230 <unknown symbol address> python.exe!<unknown symbol> [<unknown file> @ <unknown line number>]
+00007FF8816CE8D700007FF8816CE8C0 KERNEL32.DLL!BaseThreadInitThunk [<unknown file> @ <unknown line number>]
+00007FF882EAC3FC00007FF882EAC3D0 ntdll.dll!RtlUserThreadStart [<unknown file> @ <unknown line number>]
+

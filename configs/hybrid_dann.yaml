@@ -1,0 +1,40 @@
+# Lightweight Hybrid Experiment: CNN-Transformer + DANN
+# Aim: Better robustness with fewer parameters (<5M)
+
+experiment:
+  name: "dann_hybrid_v2"
+  description: "Hybrid CNN-Transformer V2 with Background Jitter and Species Arbitration"
+data:
+  image_size: 256
+  batch_size: 8   # Reduced from 16 because of larger model and image size
+
+model:
+  backbone: "hybrid"  # Use the custom hybrid architecture
+  use_dann: true
+  use_segmentation: true  # Enabled for multi-task feature learning
+  use_severity: true      # Enabled to correlate disease intensity
+  hybrid:
+    cnn_channels: 128
+    num_transformer_blocks: 6
+    transformer_dim: 256
+    num_heads: 8
+    mlp_ratio: 2.0
+    use_depthwise: true
+  dann:
+    hidden_dim: 128   # Smaller DANN head for hybrid model
+    lambda_max: 2.0   # Increased from 1.2 for stronger domain alignment
+    warmup_epochs: 10 # Increased from 5 to stabilize early training
+
+training:
+  epochs: 50         # Increased slightly for better convergence
+  learning_rate: 0.0003  # Hybrid models sometimes tolerate higher LR
+  loss_weights:
+    classification: 1.0
+    species: 0.8       # Added for Neural Arbitration
+    segmentation: 0.8  # Added to force model to learn physical lesion features
+    severity: 0.5      # Added to correlate features with pathology intensity
+    domain: 1.0        # Increased for stronger field robustness
+    consistency: 0.3   # Added to penalize logical contradictions
+
+evaluation:
+  datasets: ["plantvillage", "plantdoc"]

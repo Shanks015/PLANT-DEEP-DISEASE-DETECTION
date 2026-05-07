@@ -1,0 +1,17 @@
+# Baseline: PlantVillage-only classification with ResNet-18
+experiment:
+  name: "baseline_resnet18"
+  description: "Baseline classification on PlantVillage with ResNet-18 backbone"
+
+model:
+  backbone: "resnet18"
+  use_segmentation: false
+  use_severity: false
+  use_dann: false
+
+training:
+  epochs: 30
+  learning_rate: 0.0003
+
+evaluation:
+  datasets: ["plantvillage", "plantdoc"]

@@ -1,0 +1,24 @@
+# Domain Adaptation Experiment: ResNet-18 + DANN
+# Source: PlantVillage (lab) | Target: PlantDoc (field)
+
+experiment:
+  name: "dann_resnet18"
+  description: "Domain adaptation using DANN to bridge lab-to-field gap"
+
+model:
+  backbone: "resnet18"
+  use_dann: true
+  dann:
+    hidden_dim: 256
+    lambda_max: 1.0
+    warmup_epochs: 5
+
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  loss_weights:
+    classification: 1.0
+    domain: 0.5  # Weight of the domain adversarial loss
+
+evaluation:
+  datasets: ["plantvillage", "plantdoc"]
